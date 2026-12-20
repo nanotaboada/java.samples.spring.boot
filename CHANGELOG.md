@@ -42,12 +42,18 @@ Release names follow the **historic football clubs** naming convention (A–Z):
 
 ### Added
 
+- `.github/workflows/dependabot-auto-merge.yml`: enables GitHub auto-merge
+  (squash) on Dependabot pull requests that are not semver-major updates; the
+  required `test` check still gates every merge (#409)
 - Architecture Decision Records (ADRs) documenting 12 architectural decisions in `docs/adr/` (#299)
 - ADR-0013: Adopt AI-Assisted Development Workflow (#342)
 - ADR-0014: Adopt Spec-Driven Development (SDD) (#342)
 
 ### Changed
 
+- `.github/dependabot.yml`: weekly schedule; one `maven-minor-patch` group and
+  one `github-actions` group, replacing daily per-package pull requests
+  (#409)
 - Update `CLAUDE.md`: add Flyway to Tech Stack, add `db/migration/` to structure
   diagram, fix "Modify schema" workflow to use versioned Flyway migrations instead
   of manually editing the SQLite file — produced with the

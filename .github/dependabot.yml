@@ -5,16 +5,23 @@ updates:
   - package-ecosystem: "maven"
     directory: "/"
     schedule:
-      interval: "daily"
+      interval: "weekly"
     ignore:
       - dependency-name: "org.springframework.boot:spring-boot-starter*"
       - dependency-name: "org.springframework.boot:spring-boot-dependencies"
     groups:
-      spring-boot:
+      maven-minor-patch:
         patterns:
-          - "org.springframework.boot:*"
+          - "*"
+        update-types:
+          - "minor"
+          - "patch"
 
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
-      interval: "daily"
+      interval: "weekly"
+    groups:
+      github-actions:
+        patterns:
+          - "*"
