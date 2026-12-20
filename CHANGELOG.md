@@ -78,8 +78,22 @@ Release names follow the **historic football clubs** naming convention (A–Z):
   by the new `/doctor` command, per
   [the new rules of context engineering for Claude 5 generation models](https://claude.com/blog/the-new-rules-of-context-engineering-for-claude-5-generation-models)
 
+- Standardize Claude Code agent skills: split `key-workflows` into
+  `change-endpoint` and `change-data`, add `upgrade-runtime` (LTS releases
+  only) and `create-adr`, and point `create-issue` to
+  `.github/ISSUE_TEMPLATE/` instead of copying the templates (#390)
+- Restructure `CLAUDE.md`: Tech Stack as a table, skill pointers under Agent
+  Mode, "After completing work" without a hardcoded model name, and merge
+  "Additional Resources" into "Architecture Decision Records" (#390)
+
 ### Fixed
 
+- Update the CodeRabbit step in `/pre-commit` and `/pre-release` to
+  `coderabbit review --uncommitted --agent`; the previous flags are no longer
+  accepted by the CLI (#390)
+- `README.md`: validation failures return `422 Unprocessable Entity`, not
+  `400 Bad Request`; the ADR index has 14 records, not 12 (#390)
+- Remove the reference to other projects from the `CLAUDE.md` overview (#390)
 - Add top-level Markdown heading to `create-issue` and `key-workflows` skill
   files to resolve MD041 (first-line-heading) — flagged by CodeRabbit on #355
 

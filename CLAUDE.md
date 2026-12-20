@@ -2,25 +2,22 @@
 
 ## Overview
 
-REST API for managing football players built with Java and Spring Boot. Implements CRUD operations with a layered architecture, Spring Data JPA + SQLite, Bean Validation, Spring Cache, and Swagger documentation. Part of a cross-language comparison study (.NET, Go, Python, Rust, TypeScript).
+REST API for managing football players built with Java and Spring Boot. Implements CRUD operations with a layered architecture, Spring Data JPA + SQLite, Bean Validation, Spring Cache, and Swagger documentation.
 
 ## Tech Stack
 
-- **Language**: Java 25 (LTS, required)
-- **Framework**: Spring Boot 4.0.0 (Spring MVC)
-- **ORM**: Spring Data JPA + Hibernate
-- **Database**: SQLite (file-based runtime, in-memory for tests)
-- **Build**: Maven 3 — always use `./mvnw` wrapper
-- **Validation**: Bean Validation (JSR-380)
-- **Caching**: Spring `@Cacheable` (simple in-memory, no expiry)
-- **Mapping**: ModelMapper
-- **Migrations**: Flyway (versioned SQL under `db/migration/`; disabled in tests — tests use Spring SQL init instead)
-- **Logging**: SLF4J
-- **Testing**: JUnit 5 + AssertJ + MockMvc + Mockito
-- **Coverage**: JaCoCo
-- **API Docs**: SpringDoc OpenAPI 3 (Swagger)
-- **Boilerplate**: Lombok
-- **Containerization**: Docker
+| Category | Technology |
+| -------- | ---------- |
+| Runtime / framework | Java 25 (LTS), Spring Boot 4 (Spring MVC) |
+| Build | Maven, always through the `./mvnw` wrapper |
+| Persistence | Spring Data JPA + Hibernate, SQLite (file at runtime, in-memory for tests) |
+| Migrations | Flyway (`db/migration/`; disabled in tests, which use Spring SQL init) |
+| Validation / mapping | Jakarta Validation (`jakarta.validation`), ModelMapper |
+| Caching | Spring Cache (`@Cacheable`, in-memory, no expiry) |
+| API docs | SpringDoc OpenAPI 3 (Swagger UI) |
+| Logging / boilerplate | SLF4J, Lombok |
+| Testing | JUnit 5, AssertJ, MockMvc, Mockito, JaCoCo |
+| Containers | Docker, Docker Compose |
 
 ## Structure
 
@@ -101,7 +98,7 @@ Example: `feat(api): add player stats endpoint (#42)`
 
 ### Never modify
 
-- `.java-version` (JDK 25 required)
+- `.java-version` (JDK 25 required), except as part of an approved LTS upgrade (`upgrade-runtime` skill)
 - Maven wrapper scripts (`mvnw`, `mvnw.cmd`)
 - Port configuration (9000/9001)
 - Test database configuration (in-memory SQLite)
@@ -109,11 +106,16 @@ Example: `feat(api): add player stats endpoint (#42)`
 
 ### Creating Issues
 
-This project uses Spec-Driven Development (SDD): discuss in Plan mode first, create a GitHub Issue as the spec artifact, then implement. Always offer to draft an issue before writing code. See the `create-issue` skill for the feature/bug issue templates.
+This project uses Spec-Driven Development (SDD): discuss in Plan mode first, create a GitHub Issue as the spec artifact, then implement. Always offer to draft an issue before writing code. See the `create-issue` skill.
 
 ### Key workflows
 
-See the `key-workflows` skill for the step-by-step guides to adding an endpoint, modifying the schema, and what to propose after finishing work.
+- **Add or change an endpoint**: `change-endpoint` skill
+- **Change the schema or seed data**: `change-data` skill
+- **Upgrade the JDK, Spring Boot, or a major dependency**: `upgrade-runtime` skill
+- **Record an architectural decision**: `create-adr` skill
+
+**After completing work**: Propose a branch name (e.g. `feat/123-add-player-search`) and a commit message following Conventional Commits, ending with the `Co-Authored-By` line for the model in use. Do not create a branch, commit, or push until the user explicitly approves.
 
 ## Invariants (never change without explicit discussion)
 
@@ -125,14 +127,10 @@ See the `key-workflows` skill for the step-by-step guides to adding an endpoint,
 
 ## Architecture Decision Records
 
-Architectural decisions are documented in [`docs/adr/`](docs/adr/README.md).
+Significant architectural decisions are documented in [`docs/adr/`](docs/adr/README.md) (ADR-0001–0014).
 When proposing structural changes, check both this file and the relevant ADR.
-When a decision changes, update this file and create or amend the relevant ADR.
 
-## Additional Resources
-
-- **Architecture Decision Records**: [`docs/adr/`](docs/adr/README.md) — 14 ADRs documenting the "why" behind major architectural and technology choices in this project.
-- New architecturally significant decisions (framework changes, persistence strategy, API contract changes, test strategy shifts) should include a new ADR in `docs/adr/` following the template in [`docs/adr/template.md`](docs/adr/template.md).
+Each ADR is self-contained. When a proposal would change an accepted decision, create a new ADR rather than editing the existing one (see the `create-adr` skill), and update this file if it is affected.
 
 ## Claude Code
 
