@@ -44,7 +44,7 @@ Release names follow the **historic football clubs** naming convention (A–Z):
 
 - `.github/workflows/dependabot-auto-merge.yml`: enables GitHub auto-merge
   (squash) on Dependabot pull requests that are not semver-major updates; the
-  required `test` check still gates every merge (#409)
+  required `verify` check still gates every merge (#409)
 - Architecture Decision Records (ADRs) documenting 12 architectural decisions in `docs/adr/` (#299)
 - ADR-0013: Adopt AI-Assisted Development Workflow (#342)
 - ADR-0014: Adopt Spec-Driven Development (SDD) (#342)
