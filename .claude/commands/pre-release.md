@@ -60,7 +60,7 @@ proceeding. Never create a branch, commit, tag, or push without approval.
 
 3. Show the full diff of `CHANGELOG.md`.
 
-4. If `coderabbit` CLI is installed, run `coderabbit review --type uncommitted --prompt-only`
+4. If `coderabbit` CLI is installed, run `coderabbit review --uncommitted --agent`
    on the uncommitted CHANGELOG changes:
    - If actionable/serious findings are reported, stop and address them before proceeding.
    - If only nitpick-level findings, report them and continue.

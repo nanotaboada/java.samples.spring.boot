@@ -6,7 +6,7 @@ Run the pre-commit checklist for this project:
 2. Run `./mvnw clean install` — must succeed with no compilation warnings, all tests passing, and the JaCoCo check reporting `All coverage checks have been met.` (80% instruction and branch coverage enforced by the build).
 3. If Docker is running, run `docker compose build` — must succeed with no
    errors. Skip this step with a note if Docker Desktop is not running.
-4. If `coderabbit` CLI is installed, run `coderabbit review --type uncommitted --prompt-only`:
+4. If `coderabbit` CLI is installed, run `coderabbit review --uncommitted --agent`:
    - If actionable/serious findings are reported, stop and address them before proposing the commit.
    - If only nitpick-level findings, report them and continue to the commit proposal.
    - If `coderabbit` is not installed, skip this step with a note.

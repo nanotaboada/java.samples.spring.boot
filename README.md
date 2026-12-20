@@ -147,7 +147,7 @@ Architecturally significant decisions are documented as Architecture Decision Re
 | [ADR-0003](docs/adr/0003-spring-cache-memory.md) | Implement In-Memory Caching with Spring Cache |
 | [ADR-0004](docs/adr/0004-layered-architecture.md) | Adopt Layered Architecture |
 
-See the [full ADR index](docs/adr/README.md) for all 12 records.
+See the [full ADR index](docs/adr/README.md) for all 14 records.
 
 ## API Reference
 
@@ -164,7 +164,7 @@ Interactive API documentation is available via Swagger UI at `http://localhost:9
 | `DELETE` | `/players/{squadNumber}` | Remove player by squad number | `204 No Content` |
 | `GET` | `/actuator/health` | Health check | `200 OK` |
 
-Error codes: `400 Bad Request` (validation failed) · `404 Not Found` (player not found) · `409 Conflict` (duplicate squad number on `POST`)
+Error codes: `422 Unprocessable Entity` (validation failed) · `404 Not Found` (player not found) · `409 Conflict` (duplicate squad number on `POST`)
 
 For complete endpoint documentation with request/response schemas, explore the [interactive Swagger UI](http://localhost:9000/swagger/index.html). You can also access the OpenAPI JSON specification at `http://localhost:9000/docs`.
 
