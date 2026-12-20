@@ -51,6 +51,11 @@ Release names follow the **historic football clubs** naming convention (A–Z):
 
 ### Changed
 
+- `.github/workflows/dependabot-auto-merge.yml`: auto-merge every Dependabot
+  pull request, majors included, once the required `verify` check passes;
+  drop the `dependabot/fetch-metadata` step (#413)
+- `.github/dependabot.yml`: add a release cooldown to every ecosystem, 3 days
+  for patch and minor versions and 14 days for majors (#413)
 - `.github/dependabot.yml`: weekly schedule; one `maven-minor-patch` group and
   one `github-actions` group, replacing daily per-package pull requests
   (#409)
