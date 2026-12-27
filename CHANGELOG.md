@@ -85,6 +85,9 @@ Release names follow the **historic football clubs** naming convention (A–Z):
 
 ### Fixed
 
+- `.github/dependabot.yml`: remove the `cooldown` block from `github-actions`,
+  which does not support per-semver cooldowns and made Dependabot reject the
+  file; the default 3-day cooldown applies (#415)
 - Add top-level Markdown heading to `create-issue` and `key-workflows` skill
   files to resolve MD041 (first-line-heading) — flagged by CodeRabbit on #355
 
